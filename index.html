@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+  fetch("https://ipapi.co/json/")
+    .then(r => r.json())
+    .then(data => {
+      const country = data.country_code.toLowerCase();
+      window.location.href = `https://www.spotify.com/${country}/premium/`;
+    })
+    .catch(() => {
+      window.location.href = "https://www.spotify.com/us/premium/";
+    });
+</script>
+</body>
+</html>
